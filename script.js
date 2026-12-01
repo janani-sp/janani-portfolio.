@@ -2,24 +2,39 @@
 /* ==========================================
    JANANI S. - PORTFOLIO JAVASCRIPT
    Interactive Features & Animations
-   ========================================== */
+========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
     // ======================================
-    // 1. MOBILE NAVIGATION MENU
+    // 1. MOBILE NAVIGATION
     // ======================================
 
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
+    function closeMenu() {
+        if (!menuToggle || !navLinks) return;
+
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
+
     if (menuToggle && navLinks) {
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.addEventListener("click", function (event) {
+
+            event.stopPropagation();
 
             const isOpen = navLinks.classList.toggle("active");
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
 
             menuToggle.setAttribute(
                 "aria-label",
@@ -27,59 +42,19 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         });
 
-        // Close menu after clicking a navigation link
-
         navLinks.querySelectorAll("a").forEach(function (link) {
 
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-            });
+            link.addEventListener("click", closeMenu);
 
         });
-
-        // Close menu when clicking outside
 
         document.addEventListener("click", function (event) {
 
-            const clickedInsideMenu = navLinks.contains(event.target);
-            const clickedToggle = menuToggle.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedToggle) {
-
-                navLinks.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-            }
-
-        });
-
-        // Close menu using Escape key
-
-        document.addEventListener("keydown", function (event) {
-
-            if (event.key === "Escape") {
-
-                navLinks.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
+            if (
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                closeMenu();
             }
 
         });
@@ -92,15 +67,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const revealElements = document.querySelectorAll("[data-reveal]");
 
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    if (
+        !prefersReducedMotion &&
+        "IntersectionObserver" in window
+    ) {
 
         document.body.classList.add("reveal-ready");
 
         const revealObserver = new IntersectionObserver(
+
             function (entries, observer) {
 
                 entries.forEach(function (entry) {
@@ -110,16 +85,17 @@ document.addEventListener("DOMContentLoaded", function () {
                         entry.target.classList.add("is-visible");
 
                         observer.unobserve(entry.target);
-
                     }
 
                 });
 
             },
+
             {
                 threshold: 0.12,
                 rootMargin: "0px 0px -35px 0px"
             }
+
         );
 
         revealElements.forEach(function (element) {
@@ -141,9 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const targetId = link.getAttribute("href");
 
-            if (!targetId || targetId === "#") {
-                return;
-            }
+            if (!targetId || targetId === "#") return;
 
             const targetSection = document.querySelector(targetId);
 
@@ -152,14 +126,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 event.preventDefault();
 
                 targetSection.scrollIntoView({
+
                     behavior: prefersReducedMotion ? "auto" : "smooth",
+
                     block: "start"
+
                 });
 
-                // Update the browser URL
-
                 history.replaceState(null, "", targetId);
-
             }
 
         });
@@ -168,7 +142,183 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // 4. CONTACT FORM
+    // 4. CERTIFICATE CATEGORY FILTERS
+    // ======================================
+
+    const certFilters = document.querySelectorAll(".cert-filter");
+
+    const certCards = document.querySelectorAll(".cert-card");
+
+    certFilters.forEach(function (filterButton) {
+
+        filterButton.addEventListener("click", function () {
+
+            const selectedCategory = filterButton.dataset.filter;
+
+            // Update active filter button
+
+            certFilters.forEach(function (button) {
+
+                button.classList.remove("active");
+
+                button.setAttribute("aria-pressed", "false");
+
+            });
+
+            filterButton.classList.add("active");
+
+            filterButton.setAttribute("aria-pressed", "true");
+
+
+            // Show matching certificates
+
+            certCards.forEach(function (card) {
+
+                const cardCategory = card.dataset.category;
+
+                const shouldShow =
+                    selectedCategory === "all" ||
+                    selectedCategory === cardCategory;
+
+                if (shouldShow) {
+
+                    card.classList.remove("is-hidden");
+
+                    card.style.animation = "none";
+
+                    // Restart the entrance animation
+
+                    void card.offsetWidth;
+
+                    card.style.animation =
+                        prefersReducedMotion
+                            ? "none"
+                            : "fadeUp 0.45s ease both";
+
+                } else {
+
+                    card.classList.add("is-hidden");
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    // ======================================
+    // 5. CERTIFICATE IMAGE PREVIEW
+    // ======================================
+
+    const certModal = document.getElementById("cert-modal");
+
+    const certModalImage = document.getElementById("cert-modal-image");
+
+    const certPreviewButtons = document.querySelectorAll(
+        "[data-cert-preview]"
+    );
+
+    const certCloseButtons = document.querySelectorAll(
+        "[data-cert-close]"
+    );
+
+    let previousFocusElement = null;
+
+
+    function openCertificate(imagePath, triggerElement) {
+
+        if (!certModal || !certModalImage) return;
+
+        previousFocusElement = triggerElement;
+
+        certModalImage.src = imagePath;
+
+        certModalImage.alt = "Certificate preview";
+
+        certModal.classList.add("open");
+
+        certModal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        const closeButton = certModal.querySelector(".cert-modal-close");
+
+        if (closeButton) {
+            closeButton.focus();
+        }
+
+    }
+
+
+    function closeCertificate() {
+
+        if (!certModal || !certModalImage) return;
+
+        certModal.classList.remove("open");
+
+        certModal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        certModalImage.src = "";
+
+        if (previousFocusElement) {
+            previousFocusElement.focus();
+            previousFocusElement = null;
+        }
+
+    }
+
+
+    // Open certificate from image or button
+
+    certPreviewButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const imagePath = button.dataset.certPreview;
+
+            if (imagePath) {
+
+                openCertificate(imagePath, button);
+
+            }
+
+        });
+
+    });
+
+
+    // Close certificate using close button or backdrop
+
+    certCloseButtons.forEach(function (button) {
+
+        button.addEventListener("click", closeCertificate);
+
+    });
+
+
+    // Close using Escape key
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            certModal &&
+            certModal.classList.contains("open")
+        ) {
+
+            closeCertificate();
+
+        }
+
+    });
+
+
+    // ======================================
+    // 6. CONTACT FORM
     // ======================================
 
     const contactForm = document.getElementById("contact-form");
@@ -187,34 +337,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const message = document.getElementById("message")?.value.trim();
 
-            // Check required fields
 
             if (!name || !email || !message) {
 
                 if (formStatus) {
+
                     formStatus.textContent =
                         "Please complete all the fields.";
+
                 }
 
                 return;
             }
 
-            // Validate email format
 
-            const emailPattern =
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             if (!emailPattern.test(email)) {
 
                 if (formStatus) {
+
                     formStatus.textContent =
                         "Please enter a valid email address.";
+
                 }
 
                 return;
             }
 
-            // Prepare email content
 
             const recipient = "jananisp25@gmail.com";
 
@@ -223,14 +373,18 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             const body = encodeURIComponent(
+
                 "Hello Janani,\n\n" +
                 "Name: " + name + "\n" +
                 "Email: " + email + "\n\n" +
                 "Message:\n" + message
+
             );
+
 
             const mailtoLink =
                 `mailto:${recipient}?subject=${subject}&body=${body}`;
+
 
             if (formStatus) {
 
@@ -238,8 +392,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Opening your email application...";
 
             }
-
-            // Open the visitor's email application
 
             window.location.href = mailtoLink;
 
@@ -249,7 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // 5. BACK TO TOP BUTTON
+    // 7. BACK TO TOP BUTTON
     // ======================================
 
     const backToTop = document.querySelector(
@@ -261,8 +413,11 @@ document.addEventListener("DOMContentLoaded", function () {
         backToTop.addEventListener("click", function () {
 
             window.scrollTo({
+
                 top: 0,
+
                 behavior: prefersReducedMotion ? "auto" : "smooth"
+
             });
 
         });
@@ -285,7 +440,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // 6. PROJECT CARD INTERACTIONS
+    // 8. PROJECT CARD INTERACTIONS
     // ======================================
 
     const projectCards = document.querySelectorAll(".project-card");
@@ -302,7 +457,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // 7. FOOTER COPYRIGHT YEAR
+    // 9. FOOTER COPYRIGHT YEAR
     // ======================================
 
     const copyrightYear = document.querySelector(
@@ -317,7 +472,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // 8. PAGE INITIALIZATION
+    // 10. PAGE INITIALIZATION
     // ======================================
 
     console.log(

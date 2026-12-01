@@ -1,9 +1,8 @@
 
-/* ==========================================
-   JANANI S. - PROFESSIONAL DATA PORTFOLIO
-   Theme: Premium Minimal Blue & White
-   ========================================== */
-
+/* =========================================
+   JANANI S. - PREMIUM DATA ANALYST PORTFOLIO
+   Theme: Modern White, Navy & Electric Blue
+========================================= */
 
 /* 1. GLOBAL SETTINGS */
 
@@ -12,8 +11,8 @@
     --primary-dark: #2048d8;
     --primary-light: #edf2ff;
 
-    --dark: #182230;
-    --text: #536174;
+    --dark: #172235;
+    --text: #596579;
     --muted: #8993a3;
 
     --white: #ffffff;
@@ -21,9 +20,9 @@
     --border: #e5eaf3;
 
     --shadow: 0 12px 35px rgba(30, 50, 90, 0.07);
-    --shadow-hover: 0 18px 45px rgba(30, 50, 90, 0.12);
+    --shadow-hover: 0 20px 45px rgba(30, 50, 90, 0.13);
 
-    --radius: 14px;
+    --radius: 16px;
     --transition: 0.3s ease;
 }
 
@@ -63,6 +62,7 @@ button {
 
 img {
     max-width: 100%;
+    display: block;
 }
 
 .container {
@@ -71,7 +71,7 @@ img {
 }
 
 .section {
-    padding: 82px 0;
+    padding: 90px 0;
 }
 
 .section-title {
@@ -88,8 +88,8 @@ img {
 
 .section-description {
     color: var(--text);
-    max-width: 620px;
-    margin-bottom: 35px;
+    max-width: 650px;
+    margin-bottom: 38px;
 }
 
 .eyebrow {
@@ -132,12 +132,12 @@ img {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 21px;
+    gap: 20px;
     list-style: none;
 }
 
 .nav-links a {
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     font-weight: 600;
     color: var(--text);
     position: relative;
@@ -166,7 +166,7 @@ img {
 .nav-button {
     background: var(--primary);
     color: white;
-    padding: 11px 19px;
+    padding: 11px 18px;
     border-radius: 8px;
     font-size: 0.84rem;
     font-weight: 600;
@@ -176,7 +176,6 @@ img {
 .nav-button:hover {
     background: var(--primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(49, 94, 251, 0.2);
 }
 
 .menu-toggle {
@@ -195,11 +194,7 @@ img {
     display: flex;
     align-items: center;
     background:
-        radial-gradient(
-            circle at 85% 20%,
-            #edf2ff 0,
-            transparent 32%
-        ),
+        radial-gradient(circle at 85% 20%, #edf2ff 0, transparent 32%),
         var(--white);
 }
 
@@ -331,7 +326,6 @@ img {
     object-fit: cover;
     object-position: center;
     border-radius: 50%;
-    display: block;
 }
 
 .profile-label {
@@ -598,8 +592,9 @@ img {
     border-radius: 50%;
     right: -40px;
     bottom: -65px;
-    box-shadow: 0 0 0 20px rgba(49, 94, 251, 0.025),
-                0 0 0 40px rgba(49, 94, 251, 0.025);
+    box-shadow:
+        0 0 0 20px rgba(49, 94, 251, 0.025),
+        0 0 0 40px rgba(49, 94, 251, 0.025);
 }
 
 .project-visual span {
@@ -703,7 +698,7 @@ img {
 
 .timeline-item {
     position: relative;
-    padding: 0 0 35px 0;
+    padding: 0 0 35px;
 }
 
 .timeline-item:last-child {
@@ -753,56 +748,220 @@ img {
 }
 
 
-/* 9. CERTIFICATIONS */
+/* 9. CERTIFICATIONS SECTION */
 
 .certifications {
     background: var(--background);
 }
 
+.cert-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.cert-filter {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.cert-filter:hover,
+.cert-filter.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 6px 15px rgba(49, 94, 251, 0.16);
+}
+
 .certification-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 24px;
 }
 
 .cert-card {
     background: white;
-    padding: 23px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 15px;
+    overflow: hidden;
     transition: var(--transition);
-    position: relative;
-}
-
-.cert-card::before {
-    content: '✓';
-    position: absolute;
-    right: 22px;
-    top: 22px;
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 1.1rem;
+    box-shadow: 0 5px 18px rgba(30, 50, 90, 0.035);
 }
 
 .cert-card:hover {
-    border-color: var(--primary);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
+    transform: translateY(-7px);
+    border-color: #c8d5ff;
+    box-shadow: var(--shadow-hover);
 }
 
-.cert-card h3 {
-    font-size: 1rem;
-    margin-bottom: 7px;
-    padding-right: 25px;
+.cert-image-button {
+    width: 100%;
+    height: 245px;
+    padding: 14px;
+    border: none;
+    background: #f1f4fa;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.cert-card p {
+.cert-image-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.cert-card:hover .cert-image-button img {
+    transform: scale(1.045);
+}
+
+.cert-image-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translate(-50%, 12px);
+    background: rgba(23, 34, 53, 0.9);
+    color: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.cert-card:hover .cert-image-hint {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.cert-card-content {
+    padding: 22px;
+}
+
+.cert-type {
+    color: var(--primary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.cert-card-content h3 {
+    font-size: 1.05rem;
+    line-height: 1.45;
+    margin: 9px 0 6px;
+}
+
+.cert-card-content p {
     color: var(--text);
     font-size: 0.86rem;
+    margin-bottom: 15px;
+}
+
+.cert-view-button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 5px 0;
+    transition: var(--transition);
+}
+
+.cert-view-button:hover {
+    color: var(--primary-dark);
+    transform: translateX(5px);
+}
+
+.cert-card.is-hidden {
+    display: none;
 }
 
 
-/* 10. RESUME SECTION */
+/* 10. CERTIFICATE PREVIEW MODAL */
+
+.cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cert-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cert-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 17, 33, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.cert-modal-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 950px);
+    max-height: 90vh;
+    padding: 18px;
+    background: white;
+    border-radius: 14px;
+    transform: scale(0.94) translateY(15px);
+    transition: transform 0.3s ease;
+}
+
+.cert-modal.open .cert-modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.cert-modal-content img {
+    width: 100%;
+    max-height: calc(90vh - 36px);
+    object-fit: contain;
+    margin: auto;
+    border-radius: 6px;
+}
+
+.cert-modal-close {
+    position: absolute;
+    top: -17px;
+    right: -17px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--dark);
+    color: white;
+    font-size: 1.6rem;
+    line-height: 1;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.cert-modal-close:hover {
+    background: var(--primary);
+    transform: rotate(90deg);
+}
+
+
+/* 11. RESUME SECTION */
 
 .resume-section {
     background: var(--primary-light);
@@ -828,7 +987,7 @@ img {
 }
 
 
-/* 11. CONTACT SECTION */
+/* 12. CONTACT SECTION */
 
 .contact-grid {
     display: grid;
@@ -904,7 +1063,7 @@ img {
 }
 
 
-/* 12. FOOTER */
+/* 13. FOOTER */
 
 .footer {
     background: var(--dark);
@@ -934,10 +1093,7 @@ img {
 }
 
 
-/* 13. SCROLL REVEAL PREPARATION */
-
-/* Elements remain visible until JavaScript
-   activates the animation system. */
+/* 14. SCROLL REVEAL ANIMATIONS */
 
 [data-reveal] {
     opacity: 1;
@@ -946,7 +1102,7 @@ img {
 
 body.reveal-ready [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(25px);
     transition:
         opacity 0.7s ease,
         transform 0.7s ease;
@@ -958,7 +1114,7 @@ body.reveal-ready [data-reveal].is-visible {
 }
 
 
-/* 14. HERO ENTRANCE ANIMATION */
+/* 15. HERO ENTRANCE ANIMATION */
 
 .hero-text {
     animation: fadeUp 0.8s ease both;
@@ -981,21 +1137,21 @@ body.reveal-ready [data-reveal].is-visible {
 }
 
 
-/* 15. TABLET RESPONSIVENESS */
+/* 16. TABLET RESPONSIVENESS */
 
 @media (max-width: 1000px) {
 
     .nav-links {
-        gap: 13px;
+        gap: 12px;
     }
 
     .nav-links a {
-        font-size: 0.77rem;
+        font-size: 0.75rem;
     }
 
     .nav-button {
-        padding: 10px 13px;
-        font-size: 0.77rem;
+        padding: 10px 12px;
+        font-size: 0.76rem;
     }
 
     .hero-content {
@@ -1006,17 +1162,14 @@ body.reveal-ready [data-reveal].is-visible {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .about-grid {
-        gap: 35px;
-    }
-
+    .about-grid,
     .contact-grid {
         gap: 35px;
     }
 }
 
 
-/* 16. MOBILE RESPONSIVENESS */
+/* 17. MOBILE RESPONSIVENESS */
 
 @media (max-width: 700px) {
 
@@ -1131,6 +1284,20 @@ body.reveal-ready [data-reveal].is-visible {
 
     .certification-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cert-image-button {
+        height: 230px;
+    }
+
+    .cert-filter-bar {
+        gap: 8px;
+    }
+
+    .cert-filter {
+        font-size: 0.75rem;
+        padding: 9px 13px;
     }
 
     .resume-content {
@@ -1153,10 +1320,23 @@ body.reveal-ready [data-reveal].is-visible {
         right: 0;
         bottom: -5px;
     }
+
+    .cert-modal {
+        padding: 15px;
+    }
+
+    .cert-modal-content {
+        padding: 10px;
+    }
+
+    .cert-modal-close {
+        top: -12px;
+        right: -8px;
+    }
 }
 
 
-/* 17. SMALL MOBILE DEVICES */
+/* 18. SMALL MOBILE DEVICES */
 
 @media (max-width: 400px) {
 
@@ -1188,10 +1368,22 @@ body.reveal-ready [data-reveal].is-visible {
         font-size: 0.75rem;
         padding: 9px 12px;
     }
+
+    .cert-image-button {
+        height: 200px;
+    }
 }
 
 
-/* 18. ACCESSIBILITY */
+/* 19. ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(49, 94, 251, 0.45);
+    outline-offset: 3px;
+}
 
 @media (prefers-reduced-motion: reduce) {
 

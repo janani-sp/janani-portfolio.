@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -632,42 +631,253 @@
 
             <div class="container">
 
-                <p class="eyebrow" data-reveal>
-                    CONTINUOUS LEARNING
-                </p>
+                <p class="eyebrow" data-reveal>CONTINUOUS LEARNING</p>
 
                 <h2 class="section-title" data-reveal>
                     Certifications & Achievements<span>.</span>
                 </h2>
 
+                <p class="section-description" data-reveal>
+                    A collection of learning milestones, technical training
+                    and practical experience that support my growth in data
+                    science, analytics and machine learning.
+                </p>
 
+
+                <!-- CERTIFICATE FILTERS -->
+                <div class="cert-filter-bar"
+                     role="group"
+                     aria-label="Filter certificates"
+                     data-reveal>
+
+                    <button class="cert-filter active"
+                            type="button"
+                            data-filter="all"
+                            aria-pressed="true">
+                        All
+                    </button>
+
+                    <button class="cert-filter"
+                            type="button"
+                            data-filter="ai-ml"
+                            aria-pressed="false">
+                        AI & Machine Learning
+                    </button>
+
+                    <button class="cert-filter"
+                            type="button"
+                            data-filter="data"
+                            aria-pressed="false">
+                        Data Science
+                    </button>
+
+                    <button class="cert-filter"
+                            type="button"
+                            data-filter="internship"
+                            aria-pressed="false">
+                        Internship
+                    </button>
+
+                </div>
+
+
+                <!-- CERTIFICATE CARDS -->
                 <div class="certification-grid">
 
-                    <div class="cert-card" data-reveal>
-                        <h3>IPL Dataset Analysis</h3>
-                        <p>Wooble Hackathon</p>
-                    </div>
 
-                    <div class="cert-card" data-reveal>
-                        <h3>Machine Learning & Image Processing</h3>
-                        <p>NASSCOM Foundation</p>
-                    </div>
+                    <!-- AWS CERTIFICATE -->
+                    <article class="cert-card"
+                             data-reveal
+                             data-category="ai-ml">
 
-                    <div class="cert-card" data-reveal>
-                        <h3>Data Science & Machine Learning Webinar</h3>
-                        <p>GUVI</p>
-                    </div>
+                        <button class="cert-image-button"
+                                type="button"
+                                data-cert-preview="assets/certificates/AWS Batch.png"
+                                aria-label="Preview AWS Academy Machine Learning Foundations badge">
 
-                    <div class="cert-card" data-reveal>
-                        <h3>Excel Basic & Advanced</h3>
-                        <p>DV Analytics</p>
-                    </div>
+                            <img
+                                src="assets/certificates/AWS Batch.png"
+                                alt="AWS Academy Machine Learning Foundations training badge"
+                                loading="lazy">
+
+                            <span class="cert-image-hint">
+                                View certificate
+                            </span>
+
+                        </button>
+
+                        <div class="cert-card-content">
+
+                            <span class="cert-type">TRAINING BADGE</span>
+
+                            <h3>AWS Academy – Machine Learning Foundations</h3>
+
+                            <p>AWS Academy</p>
+
+                            <button class="cert-view-button"
+                                    type="button"
+                                    data-cert-preview="assets/certificates/AWS Batch.png">
+                                View Certificate ↗
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- GUVI CERTIFICATE -->
+                    <article class="cert-card"
+                             data-reveal
+                             data-category="data">
+
+                        <button class="cert-image-button"
+                                type="button"
+                                data-cert-preview="assets/certificates/Guvi.jpeg"
+                                aria-label="Preview GUVI webinar participation certificate">
+
+                            <img
+                                src="assets/certificates/Guvi.jpeg"
+                                alt="GUVI certificate of participation in Decode Data Science and Machine Learning webinar"
+                                loading="lazy">
+
+                            <span class="cert-image-hint">
+                                View certificate
+                            </span>
+
+                        </button>
+
+                        <div class="cert-card-content">
+
+                            <span class="cert-type">WEBINAR PARTICIPATION</span>
+
+                            <h3>Decode Data Science & Machine Learning</h3>
+
+                            <p>GUVI</p>
+
+                            <button class="cert-view-button"
+                                    type="button"
+                                    data-cert-preview="assets/certificates/Guvi.jpeg">
+                                View Certificate ↗
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- IPCS CERTIFICATE -->
+                    <article class="cert-card"
+                             data-reveal
+                             data-category="internship">
+
+                        <button class="cert-image-button"
+                                type="button"
+                                data-cert-preview="assets/certificates/IPCS.jpeg"
+                                aria-label="Preview IPCS Global Python internship project certificate">
+
+                            <img
+                                src="assets/certificates/IPCS.jpeg"
+                                alt="IPCS Global certificate confirming completion of a Python internship project"
+                                loading="lazy">
+
+                            <span class="cert-image-hint">
+                                View certificate
+                            </span>
+
+                        </button>
+
+                        <div class="cert-card-content">
+
+                            <span class="cert-type">INTERNSHIP PROJECT</span>
+
+                            <h3>Python Internship – Project Completion</h3>
+
+                            <p>IPCS Global Pvt. Ltd.</p>
+
+                            <button class="cert-view-button"
+                                    type="button"
+                                    data-cert-preview="assets/certificates/IPCS.jpeg">
+                                View Certificate ↗
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TECH VEDHU CERTIFICATE -->
+                    <article class="cert-card"
+                             data-reveal
+                             data-category="data">
+
+                        <button class="cert-image-button"
+                                type="button"
+                                data-cert-preview="assets/certificates/Tech_Vedhu.png"
+                                aria-label="Preview Tech Vedhu Data Science course completion certificate">
+
+                            <img
+                                src="assets/certificates/Tech_Vedhu.png"
+                                alt="Tech Vedhu certificate of completion for Data Science"
+                                loading="lazy">
+
+                            <span class="cert-image-hint">
+                                View certificate
+                            </span>
+
+                        </button>
+
+                        <div class="cert-card-content">
+
+                            <span class="cert-type">COURSE COMPLETION</span>
+
+                            <h3>Data Science</h3>
+
+                            <p>Tech Vedhu</p>
+
+                            <button class="cert-view-button"
+                                    type="button"
+                                    data-cert-preview="assets/certificates/Tech_Vedhu.png">
+                                View Certificate ↗
+                            </button>
+
+                        </div>
+
+                    </article>
 
                 </div>
 
             </div>
 
         </section>
+
+
+        <!-- CERTIFICATE IMAGE PREVIEW -->
+        <div class="cert-modal"
+             id="cert-modal"
+             aria-hidden="true"
+             role="dialog"
+             aria-modal="true"
+             aria-label="Certificate preview">
+
+            <div class="cert-modal-backdrop" data-cert-close></div>
+
+            <div class="cert-modal-content">
+
+                <button class="cert-modal-close"
+                        type="button"
+                        data-cert-close
+                        aria-label="Close certificate preview">
+                    ×
+                </button>
+
+                <img
+                    id="cert-modal-image"
+                    src=""
+                    alt="Full-size certificate preview">
+
+            </div>
+
+        </div>
 
 
         <!-- RESUME SECTION -->
